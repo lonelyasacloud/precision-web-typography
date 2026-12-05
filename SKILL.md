@@ -79,13 +79,32 @@ Do not let a component-level optical fix become a new global font rule.
 Use this as a starting contract for a Chinese-first Web product, then tune it against the real font
 and browser matrix:
 
+Separate font selection from font delivery:
+
+- **System-only fallback:** `system-ui`, `-apple-system`, `BlinkMacSystemFont`, `PingFang SC`,
+  `Hiragino Sans GB`, and `Microsoft YaHei` are runtime names. They may remain in a local system
+  stack, but do not copy, convert, or self-host the underlying proprietary font files.
+- **Formal product default:** ship `Noto Sans SC` as the primary Web font under SIL Open Font
+  License 1.1. Keep the license and copyright notice with the assets; do not sell the font by itself.
+- **Alternative:** `Source Han Sans` is also OFL 1.1. Choose one primary CJK Web font and validate
+  its metrics instead of stacking similar families without testing.
+- A CSS family name is not a font license. Verify the exact file, version, source, and license
+  before adding any `@font-face` asset.
+
+The production example below assumes that `Noto Sans SC` is self-hosted with its OFL notice. If a
+product does not ship a font file, use the system-only variant instead.
+
 ```css
 :root {
+  /* Formal product: self-host Noto Sans SC under OFL 1.1. */
   --font-sans-zh:
-    -apple-system, BlinkMacSystemFont,
+    "Noto Sans SC", system-ui, sans-serif;
+
+  /* No bundled font: local platform fallback only. */
+  --font-sans-zh-system:
+    system-ui, -apple-system, BlinkMacSystemFont,
     "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Noto Sans SC",
-    "Helvetica Neue", Arial, sans-serif;
+    "Microsoft YaHei", sans-serif;
 
   --type-body-size: 1rem;
   --type-body-leading: 1.65;
@@ -149,8 +168,9 @@ scope that explains the failure.
 - Preserve real CJK punctuation. Do not replace full-width punctuation with ASCII only to make a
   slogan look narrower. If a large headline needs narrower punctuation, solve it through the
   font or a narrowly scoped presentation wrapper while keeping the underlying text meaningful.
-- Treat a “custom web font” as optional infrastructure, not a requirement. Verify loading,
-  fallback, licensing, performance, and offline behavior before choosing it.
+- Treat a “custom web font” as optional infrastructure, not a requirement. When one is shipped,
+  prefer the licensed `Noto Sans SC` default above; verify loading, fallback, licensing, performance,
+  and offline behavior before choosing it.
 
 ### 2. Protect meaningful line-break units
 
@@ -271,6 +291,8 @@ Before calling the typography finished, verify:
       mathematical text box.
 - [ ] Copy/paste, screen-reader order, selection, and accessible names remain correct.
 - [ ] Locale-specific dates, punctuation, terminology, and long/short variants were reviewed.
+- [ ] Font delivery is explicit: system-only fallback or bundled `Noto Sans SC` with its OFL notice;
+      no proprietary system font file is distributed.
 - [ ] Text survives 200% enlargement without clipping, overlap, or loss of function, and contrast
       has been checked for normal and large text.
 - [ ] The result was checked at every supported breakpoint and at least one intermediate width.
