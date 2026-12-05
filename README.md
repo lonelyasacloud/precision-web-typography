@@ -1,10 +1,10 @@
 # 中文 Web 排版精修
 
-**由 LonelyCloud Labs 发起**
+## About LonelyCloud Labs
 
-## LonelyCloud Labs
+本项目由 LonelyCloud Labs 发起并维护。
 
-一个独立的软件与研究实验室，专注于隐私、数据治理、合规自动化与开放知识基础设施。
+LonelyCloud Labs is an independent software and research lab focused on privacy compliance, regulatory research, and practical software tools.
 
 ## 这个 Skill 是什么
 
@@ -55,7 +55,7 @@ Skill 按五层处理排版：
 
 ## 维护
 
-本仓库由 LonelyCloud Labs 发起并维护。后续更新应优先保持：
+后续更新应优先保持：
 
 - 中文 Web 场景的适用边界
 - 语义化 token，而非组件散落的魔法数字
