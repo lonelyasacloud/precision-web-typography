@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文 Web 排版精修"
+  short_description: "精修中文 Web 字体、字阶、断行、版式令牌与响应式布局"
+  default_prompt: "使用 $precision-web-typography 检查并实现这段中文 Web 排版。"
