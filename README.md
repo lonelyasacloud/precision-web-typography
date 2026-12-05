@@ -16,6 +16,7 @@ precision-web-typography 是一个面向 Codex 与其他 Agent 工作流的中�
 - 中文全角标点、居中标题和视觉重心校正
 - Material 3、Apple HIG、Fluent 2、Carbon、GOV.UK、Ant Design 等系统的共性借鉴
 - 本地化、可访问性、fallback 字体和多断点压力测试
+- 正式产品以 OFL 许可的 Noto Sans SC 为 WebFont 首选，系统字体仅作为 fallback
 
 它不是 Apple 私有字体或源码的复制品，也不是完整的日文/韩文 CJK 排版规范。
 
@@ -52,6 +53,8 @@ Skill 按五层处理排版：
 - [Carbon Design System — Typography](https://www.carbondesignsystem.com/building-blocks/foundations/typography/type-sets)
 - [GOV.UK Design System — Type scale](https://design-system.service.gov.uk/styles/type-scale/)
 - [Ant Design — Font](https://ant.design/docs/spec/font-cn/?locale=zh-CN)
+- [Noto Fonts — Use Noto fonts](https://github.com/notofonts/noto-docs/blob/main/docs/website/use.md)
+- [Adobe Source Han Sans — License](https://github.com/adobe-fonts/source-han-sans/blob/master/LICENSE.txt)
 
 ## 维护
 
