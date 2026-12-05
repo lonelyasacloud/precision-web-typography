@@ -79,6 +79,8 @@ Do not let a component-level optical fix become a new global font rule.
 Use this as a starting contract for a Chinese-first Web product, then tune it against the real font
 and browser matrix:
 
+### Font delivery and licensing
+
 Separate font selection from font delivery:
 
 - **System-only fallback:** `system-ui`, `-apple-system`, `BlinkMacSystemFont`, `PingFang SC`,
